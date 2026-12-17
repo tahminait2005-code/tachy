@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tahmina Chowdhury — Digital Marketing Specialist</title>
+<meta name="claude:search" content="A portfolio page for Tahmina Chowdhury, a Digital Marketing Specialist, with campaign case studies, work packages, skills, experience and contact details. Bold blue and yellow billboard style.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;
+  --fg:#141a3a;
+  --blue:#2438d8;
+  --blue-deep:#1a29a8;
+  --yellow:#ffd426;
+  --soft:#eef0fc;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--bg:#0f1330;--fg:#eef0ff;--soft:#1b2150;color-scheme:dark}
+}
+:root[data-theme=dark]{--bg:#0f1330;--fg:#eef0ff;--soft:#1b2150;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+.w{max-width:980px;margin:auto;padding:0 22px}
+
+/* Header & Hero */
+header{
+  position:relative;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);
+  color:#fff;
+  padding:28px 0 68px;
+  overflow:hidden
+}
+header::before{
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,212,38,.22) 0%,rgba(255,212,38,0) 70%);
+  top:-120px;
+  right:-90px;
+  animation:floatGlow 8s ease-in-out infinite alternate;
+  pointer-events:none
+}
+@keyframes floatGlow{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(-28px,26px) scale(1.12)}
+}
+
+nav{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:48px
+}
+nav a{
+  position:relative;
+  text-decoration:none;
+  padding-bottom:2px
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:2px;
+  background:var(--yellow);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .3s var(--ease)
+}
+nav a:hover::after{
+  transform:scaleX(1);
+  transform-origin:left
+}
+
+.hero-grid{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(210px,.75fr);
+  gap:36px;
+  align-items:center
+}
+h1{font-size:clamp(3rem,9vw,6.2rem);font-weight:800;max-width:11ch}
+header p{max-width:50ch;margin:22px 0 28px;font-size:1.15rem}
+
+.btn{
+  display:inline-block;
+  background:var(--yellow);
+  color:#141a3a;
+  padding:13px 24px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font:600 1rem Figtree,system-ui,sans-serif;
+  text-decoration:none;
+  box-shadow:0 8px 20px rgba(0,0,0,.16);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease),background-color .2s ease
+}
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 26px rgba(0,0,0,.24);
+  background:#ffe057
+}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+
+.portrait-wrap{
+  justify-self:center;
+  position:relative;
+  width:min(250px,72vw);
+  animation:heroEnter .9s var(--ease) .18s both
+}
+.portrait-frame{
+  position:relative;
+  border-radius:24px;
+  overflow:hidden;
+  border:4px solid var(--yellow);
+  box-shadow:0 20px 40px rgba(0,0,0,.28);
+  aspect-ratio:3/4;
+  background:var(--soft);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease)
+}
+.portrait-frame:hover{
+  transform:translateY(-6px) rotate(-1deg);
+  box-shadow:0 26px 48px rgba(0,0,0,.35)
+}
+.portrait-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+  transition:transform .6s var(--ease)
+}
+.portrait-frame:hover img{transform:scale(1.04)}
+
+/* Hero entrance animations */
+.hero-stagger{animation:heroEnter .8s var(--ease) both}
+.hero-stagger-1{animation-delay:.08s}
+.hero-stagger-2{animation-delay:.18s}
+.hero-stagger-3{animation-delay:.28s}
+@keyframes heroEnter{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+mark{background:var(--yellow);color:#141a3a;padding:0 5px;border-radius:3px}
+section{padding-top:64px}
+h2{font-size:2.4rem;margin-bottom:24px}
+
+/* Case Study Cards */
+.case{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  background:var(--soft);
+  margin-bottom:22px;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(20,26,58,.06);
+  transition:transform .38s var(--ease),box-shadow .38s var(--ease)
+}
+.case:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 32px rgba(20,26,58,.12)
+}
+.case>div{padding:26px}
+.case .res{
+  background:var(--yellow);
+  color:#141a3a;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  transition:background-color .3s ease
+}
+.case:hover .res{background:#ffdc47}
+.res b{
+  font:800 3rem 'Bricolage Grotesque',sans-serif;
+  display:inline-block;
+  transition:transform .35s var(--ease)
+}
+.case:hover .res b{transform:scale(1.05)}
+.res mark{background:#fff}
+h3{font-size:1.4rem;margin-bottom:10px}
+
+/* Work Packages */
+.packages{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px
+}
+.pkg{
+  display:flex;
+  flex-direction:column;
+  background:var(--soft);
+  border-radius:16px;
+  padding:26px;
+  border:2px solid transparent;
+  box-shadow:0 6px 18px rgba(20,26,58,.06);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s ease
+}
+.pkg:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 32px rgba(20,26,58,.12);
+  border-color:var(--yellow)
+}
+.pkg.featured{
+  background:var(--blue);
+  color:#fff;
+  border-color:var(--yellow)
+}
+.pkg .tag{
+  display:inline-block;
+  align-self:flex-start;
+  background:var(--yellow);
+  color:#141a3a;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:999px;
+  margin-bottom:14px
+}
+.rate-tiers{
+  display:grid;
+  gap:6px;
+  margin:10px 0 6px;
+  font-size:.92rem
+}
+.rate-tiers>div{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:6px 10px;
+  border-radius:8px;
+  background:rgba(255,255,255,.7);
+  color:#141a3a
+}
+.pkg.featured .rate-tiers>div{
+  background:rgba(255,255,255,.14);
+  color:#fff
+}
+.rate-sub{
+  font-size:.84rem;
+  opacity:.82;
+  margin-bottom:16px
+}
+.pkg ul{
+  list-style:none;
+  padding:0;
+  margin:0 0 22px;
+  display:grid;
+  gap:8px;
+  font-size:.97rem
+}
+.pkg li::before{
+  content:"✓ ";
+  color:var(--blue);
+  font-weight:700
+}
+.pkg.featured li::before{color:var(--yellow)}
+.pkg .btn{
+  margin-top:auto;
+  text-align:center;
+  width:100%
+}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.cols>div{
+  padding:22px;
+  border-radius:14px;
+  background:var(--soft);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)
+}
+.cols>div:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 24px rgba(20,26,58,.08)
+}
+
+/* Scroll Reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+  transition-delay:var(--d,0s)
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0)
+}
+
+footer{
+  margin-top:72px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);
+  color:#fff;
+  padding:56px 0
+}
+footer a.email-link{
+  color:var(--yellow);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+footer .btn{margin-top:12px}
+
+/* Booking Modal Dialog */
+dialog.modal{
+  border:none;
+  border-radius:20px;
+  padding:0;
+  width:min(460px,92vw);
+  margin:auto;
+  background:var(--bg);
+  color:var(--fg);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  animation:modalIn .28s var(--ease) both
+}
+dialog.modal::backdrop{
+  background:rgba(15,19,48,.68);
+  backdrop-filter:blur(4px)
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(16px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-head{
+  background:var(--blue);
+  color:#fff;
+  padding:20px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px
+}
+.modal-head h3{font-size:1.45rem;margin:0}
+.modal-close{
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  border:none;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+  transition:background .2s ease
+}
+.modal-close:hover{background:rgba(255,255,255,.28)}
+.modal-body{
+  padding:24px;
+  display:grid;
+  gap:14px
+}
+.field{display:grid;gap:6px}
+.field label{
+  font-size:.9rem;
+  font-weight:600
+}
+.field input{
+  width:100%;
+  padding:11px 14px;
+  border-radius:10px;
+  border:1.5px solid rgba(20,26,58,.2);
+  background:var(--soft);
+  color:var(--fg);
+  font:inherit;
+  outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease
+}
+.field input[readonly]{
+  font-weight:600;
+  opacity:.9
+}
+.field input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(36,56,216,.18)
+}
+.rate-hint{
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--blue);
+  line-height:1.35
+}
+@media(prefers-color-scheme:dark){
+  .rate-hint{color:var(--yellow)}
+}
+.modal-status{
+  font-size:.92rem;
+  font-weight:600;
+  padding:10px 12px;
+  border-radius:10px;
+  display:none
+}
+.modal-status.ok{
+  display:block;
+  background:#e6f7ed;
+  color:#116136
+}
+.modal-status.err{
+  display:block;
+  background:#fdeaea;
+  color:#8f1d1d
+}
+.modal-body .btn{width:100%;text-align:center}
+
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:1fr;text-align:left}
+  .portrait-wrap{order:-1;justify-self:start}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  header::before,.hero-stagger,.portrait-wrap,.reveal,dialog.modal{
+    animation:none !important;
+    transition:none !important;
+    opacity:1 !important;
+    transform:none !important
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="w">
+<nav class="hero-stagger"><strong>Tahmina Chowdhury</strong><span><a href="#work">Work</a> &nbsp; <a href="#packages">Packages</a> &nbsp; <a href="#about">About</a> &nbsp; <a href="#contact">Contact</a></span></nav>
+<div class="hero-grid">
+<div>
+<h1 class="hero-stagger hero-stagger-1">Growth that earns the click.</h1>
+<p class="hero-stagger hero-stagger-2">I’m Tahmina Chowdhury, a Digital Marketing Specialist based in Dhaka, helping businesses, startups, and brands strengthen their online presence, generate qualified leads, and grow sustainably.</p>
+<a class="btn hero-stagger hero-stagger-3" href="#packages">View work packages</a>
+</div>
+<div class="portrait-wrap">
+<div class="portrait-frame">
+<img src="1000073161.jpg" alt="Tahmina Chowdhury, Digital Marketing Specialist">
+</div>
+</div>
+</div>
+</div></header>
+
+<main class="w">
+<section id="work"><h2 class="reveal">Selected work &amp; case studies</h2>
+<article class="case reveal" style="--d:.05s"><div><h3><mark>[SEO &amp; Content Campaign]</mark></h3><p><b>Goal:</b> <mark>[e.g. Increase organic search traffic and qualified leads]</mark><br><b>What I did:</b> Keyword research, website auditing, on-page/off-page/technical SEO, and content optimization</p></div><div class="res"><b><mark>[+00%]</mark></b><span>Organic traffic growth</span></div></article>
+<article class="case reveal" style="--d:.12s"><div><h3><mark>[Facebook Ads &amp; Social Growth Campaign]</mark></h3><p><b>Goal:</b> <mark>[e.g. Grow brand awareness, engagement, and conversions]</mark><br><b>What I did:</b> Facebook ads campaign setup &amp; optimization, social media management, and WordPress customization/speed setup</p></div><div class="res"><b><mark>[00%]</mark></b><span>Engagement or conversion lift</span></div></article>
+<article class="case reveal" style="--d:.19s"><div><h3><mark>[Google Search Console, Analytics &amp; Local SEO]</mark></h3><p><b>Goal:</b> <mark>[e.g. Improve search visibility, local reach, and conversions]</mark><br><b>What I did:</b> Google Search Console, Google Analytics, Google Maps &amp; Business Profile optimization, link building, and conversion/affiliate strategy</p></div><div class="res"><b><mark>[0,000]</mark></b><span>Leads, clicks, or sales</span></div></article>
+</section>
+
+<section id="packages"><h2 class="reveal">Freelance work packages</h2>
+<div class="packages">
+<article class="pkg reveal" style="--d:.05s">
+<span class="tag">Organic Growth</span>
+<h3>SEO Package</h3>
+<div class="rate-tiers">
+  <div><span>$1 – $50</span><strong>180 tk / $1</strong></div>
+  <div><span>Above $50 – $150</span><strong>175 tk / $1</strong></div>
+  <div><span>Above $150</span><strong>170 tk / $1</strong></div>
+</div>
+<p class="rate-sub">Includes ad spend + work</p>
+<ul>
+<li>Keyword research &amp; competitor analysis</li>
+<li>Full website audit &amp; technical SEO fixes</li>
+<li>On-page SEO &amp; content optimization</li>
+<li>Off-page SEO &amp; link building strategy</li>
+<li>Google Search Console &amp; Analytics setup</li>
+</ul>
+<button type="button" class="btn book-btn" data-package="SEO Package">Book SEO Package</button>
+</article>
+
+<article class="pkg featured reveal" style="--d:.12s">
+<span class="tag">Most Popular</span>
+<h3>Social Media Marketing Package</h3>
+<div class="rate-tiers">
+  <div><span>$1 – $50</span><strong>180 tk / $1</strong></div>
+  <div><span>Above $50 – $150</span><strong>175 tk / $1</strong></div>
+  <div><span>Above $150</span><strong>170 tk / $1</strong></div>
+</div>
+<p class="rate-sub">Includes ad spend + work</p>
+<ul>
+<li>Content strategy &amp; posting calendar</li>
+<li>Brand awareness &amp; audience engagement</li>
+<li>Social media page management &amp; optimization</li>
+<li>Audience growth &amp; community support</li>
+<li>Monthly performance tracking &amp; report</li>
+</ul>
+<button type="button" class="btn book-btn" data-package="Social Media Marketing Package">Book Social Package</button>
+</article>
+
+<article class="pkg reveal" style="--d:.19s">
+<span class="tag">Paid Growth</span>
+<h3>Monthly Ad Campaign Package</h3>
+<div class="rate-tiers">
+  <div><span>$1 – $50</span><strong>180 tk / $1</strong></div>
+  <div><span>Above $50 – $150</span><strong>175 tk / $1</strong></div>
+  <div><span>Above $150</span><strong>170 tk / $1</strong></div>
+</div>
+<p class="rate-sub">Includes ad spend + work</p>
+<ul>
+<li>Facebook Ads campaign setup &amp; targeting</li>
+<li>Ad copy &amp; creative direction</li>
+<li>Ongoing monitoring, testing &amp; optimization</li>
+<li>Conversion tracking &amp; lead generation focus</li>
+<li>Weekly insights &amp; monthly ROI summary</li>
+</ul>
+<button type="button" class="btn book-btn" data-package="Monthly Ad Campaign Package">Book Ad Package</button>
+</article>
+</div>
+</section>
+
+<section id="about" class="cols">
+<div class="reveal" style="--d:.05s"><h3>About me</h3><p>I’m a Digital Marketing Specialist with practical training and freelance experience helping businesses, startups, and brands build online visibility and generate qualified leads. I focus on ethical, data-driven strategies, clear communication, and continuous optimization for long-term growth.</p></div>
+<div class="reveal" style="--d:.12s"><h3>Skills and tools</h3><p><strong>SEO &amp; Analytics:</strong> Keyword Research, Competitor Analysis, Website Auditing, On-Page, Off-Page &amp; Technical SEO, Link Building, Google Search Console, Google Analytics, Google Maps &amp; Google Business Profile. <strong>Social &amp; Ads:</strong> Facebook Marketing, Social Media Management, Facebook Ads Setup &amp; Optimization. <strong>Web &amp; Content:</strong> WordPress Design &amp; Customization, Speed Optimization, Content Writing &amp; Optimization, Conversion &amp; Amazon Affiliate Marketing.</p></div>
+<div class="reveal" style="--d:.19s"><h3>Experience</h3><p><strong>Digital Marketer</strong> — Freelancer (Self-employed, Remote)<br>Jun 2026 – Present (Dhaka, Bangladesh)<br><br><strong>Digital Marketing Trainee</strong> — Alvan tech (Part-time, Hybrid)<br>Feb 2025 – Jul 2025 (Dhaka, Bangladesh)</p><h3 style="margin-top:22px">Education &amp; Training</h3><p><strong>HSC (Business/Commerce, General)</strong><br>Sher-e-Bangla Nagar Adarsha Mohila College · Jul 2026<br><br><strong>Professional Digital Marketer (Grade: A+)</strong><br>Creative IT Institute · Aug 2025 – Mar 2026</p></div>
+</section>
+</main>
+
+<footer id="contact"><div class="w reveal"><h2>Want to grow your online presence?</h2><p>Email me at <a class="email-link" href="mailto:tahminachyofficial@gmail.com">tahminachyofficial@gmail.com</a></p><a class="btn" href="https://www.linkedin.com/in/tahminachy/" target="_blank" rel="noopener">Message me on LinkedIn</a></div></footer>
+
+<!-- Booking Dialog Modal -->
+<dialog id="bookingModal" class="modal" aria-labelledby="bookingTitle">
+  <div class="modal-head">
+    <h3 id="bookingTitle">Book a Package</h3>
+    <button type="button" class="modal-close" id="closeModal" aria-label="Close booking dialog">&times;</button>
+  </div>
+  <form id="bookingForm" class="modal-body" action="https://formsubmit.co/ajax/tahminachyofficial@gmail.com" method="POST">
+    <input type="hidden" name="_subject" id="formSubject" value="New Package Booking Request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="Applied_Rate" id="appliedRateField">
+    <input type="hidden" name="Estimated_Total_BDT" id="estimatedTotalField">
+    <div class="field">
+      <label for="pkgName">Selected Package</label>
+      <input type="text" id="pkgName" name="Package" readonly>
+    </div>
+    <div class="field">
+      <label for="budgetUsd">Budget ($ USD — ad spend + work)</label>
+      <input type="number" id="budgetUsd" name="Budget_USD" min="1" step="any" placeholder="e.g. 100" required>
+      <div id="ratePreview" class="rate-hint">$1–$50: 180 tk/$1 · Above $50–$150: 175 tk/$1 · Above $150: 170 tk/$1</div>
+    </div>
+    <div class="field">
+      <label for="custName">Your Name</label>
+      <input type="text" id="custName" name="Name" placeholder="Enter your full name" required>
+    </div>
+    <div class="field">
+      <label for="custEmail">Your Email</label>
+      <input type="email" id="custEmail" name="Email" placeholder="you@example.com" required>
+    </div>
+    <div class="field">
+      <label for="custPhone">Phone Number</label>
+      <input type="tel" id="custPhone" name="Phone" placeholder="+880 1XXX-XXXXXX" required>
+    </div>
+    <div id="modalStatus" class="modal-status" role="status" aria-live="polite"></div>
+    <button type="submit" id="submitBooking" class="btn">Send Booking Request</button>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('.reveal');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    items.forEach(el => observer.observe(el));
+  }
+
+  const modal = document.getElementById('bookingModal');
+  const closeBtn = document.getElementById('closeModal');
+  const form = document.getElementById('bookingForm');
+  const pkgInput = document.getElementById('pkgName');
+  const subjectInput = document.getElementById('formSubject');
+  const budgetInput = document.getElementById('budgetUsd');
+  const ratePreview = document.getElementById('ratePreview');
+  const appliedRateField = document.getElementById('appliedRateField');
+  const estimatedTotalField = document.getElementById('estimatedTotalField');
+  const nameInput = document.getElementById('custName');
+  const emailInput = document.getElementById('custEmail');
+  const phoneInput = document.getElementById('custPhone');
+  const statusEl = document.getElementById('modalStatus');
+  const submitBtn = document.getElementById('submitBooking');
+
+  function getTierRate(usd) {
+    if (typeof usd !== 'number' || Number.isNaN(usd) || usd <= 0) return null;
+    if (usd <= 50) return 180;
+    if (usd <= 150) return 175;
+    return 170;
+  }
+
+  function updateRatePreview() {
+    const usd = parseFloat(budgetInput.value);
+    const rate = getTierRate(usd);
+    if (!rate) {
+      ratePreview.textContent = '$1–$50: 180 tk/$1 · Above $50–$150: 175 tk/$1 · Above $150: 170 tk/$1';
+      appliedRateField.value = '';
+      estimatedTotalField.value = '';
+      return;
+    }
+    const totalTk = Math.round(usd * rate);
+    appliedRateField.value = `${rate} tk / $1`;
+    estimatedTotalField.value = `${totalTk.toLocaleString()} tk`;
+    ratePreview.textContent = `Rate: ${rate} tk/$1 → Total: ${totalTk.toLocaleString()} tk (ad spend + work)`;
+  }
+
+  budgetInput.addEventListener('input', updateRatePreview);
+
+  function resetStatus() {
+    statusEl.className = 'modal-status';
+    statusEl.innerHTML = '';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Booking Request';
+  }
+
+  document.querySelectorAll('.book-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pkg = btn.dataset.package || '';
+      pkgInput.value = pkg;
+      subjectInput.value = `New Booking Request: ${pkg}`;
+      updateRatePreview();
+      resetStatus();
+      modal.showModal();
+      budgetInput.focus();
+    });
+  });
+
+  closeBtn.addEventListener('click', () => modal.close());
+
+  modal.addEventListener('click', e => {
+    const rect = modal.getBoundingClientRect();
+    const clickedOutside =
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom;
+    if (clickedOutside) modal.close();
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    updateRatePreview();
+    resetStatus();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    const pkg = pkgInput.value.trim();
+    const budget = budgetInput.value.trim();
+    const rateText = appliedRateField.value || '180 tk / $1';
+    const totalText = estimatedTotalField.value || '';
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+
+    try {
+      const payload = new URLSearchParams({
+        Package: pkg,
+        Budget_USD: `$${budget}`,
+        Applied_Rate: rateText,
+        Estimated_Total_BDT: totalText,
+        Name: name,
+        Email: email,
+        Phone: phone,
+        _subject: `New Booking Request: ${pkg} ($${budget})`,
+        _template: 'table',
+        _captcha: 'false'
+      });
+
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: payload.toString(),
+        signal: controller.signal
+      });
+
+      clearTimeout(timer);
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === false || data.success === 'false') {
+        throw new Error(data.message || 'Submission failed');
+      }
+
+      statusEl.className = 'modal-status ok';
+      statusEl.textContent = 'Booking request sent to tahminachyofficial@gmail.com! (If this is your first time, check your inbox to activate FormSubmit.)';
+      submitBtn.textContent = 'Sent';
+      budgetInput.value = '';
+      nameInput.value = '';
+      emailInput.value = '';
+      phoneInput.value = '';
+      updateRatePreview();
+      submitBtn.disabled = false;
+    } catch {
+      clearTimeout(timer);
+      const mailtoHref =
+        `mailto:tahminachyofficial@gmail.com?subject=${encodeURIComponent(`New Booking Request: ${pkg} ($${budget})`)}` +
+        `&body=${encodeURIComponent(`Package: ${pkg}\nBudget: $${budget}\nRate: ${rateText}\nEstimated Total: ${totalText}\nName: ${name}\nEmail: ${email}\nPhone: ${phone}`)}`;
+
+      statusEl.className = 'modal-status err';
+      statusEl.innerHTML =
+        `Direct send didn't go through (common on local files or first-time setup). ` +
+        `<a href="${mailtoHref}" style="color:inherit;font-weight:700;text-decoration:underline">Click here to send via email</a>.`;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Try Again';
+    }
+  });
+})();
+</script>
+</body>
+</html>
